@@ -40,13 +40,11 @@ async def validate_schema(state: AgentState) -> AgentState:
     system_prompt = """You are a database schema analyst.
 Your job is to determine whether a user's natural-language query can be answered
 using ONLY the tables and columns present in the provided schema.
-
 Respond in the following JSON format (no markdown, no code fences):
 {
   "result": "valid" | "invalid",
   "reason": "<brief explanation>"
 }
-
 Rules:
 - "valid"   → every entity, attribute, and relationship the query needs is in the schema.
 - "invalid" → at least one required table or column is missing from the schema.
